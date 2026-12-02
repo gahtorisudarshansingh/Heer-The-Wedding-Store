@@ -1,0 +1,249 @@
+@import "tailwindcss";
+
+:root {
+  --ivory-silk: #FBF6EE;
+  --champagne: #EADBC0;
+  --antique-gold: #C9A24B;
+  --soft-gold: #E6C979;
+  --royal-maroon: #5A0F1E;
+  --deep-burgundy: #3B0A14;
+  --rose-blush: #E8C9C1;
+  --ink-black: #1A0F12;
+  --ink-muted: #5C494E;
+  --hairline-gold: rgba(201, 162, 75, 0.35);
+  --hairline-dark: rgba(26, 15, 18, 0.12);
+}
+
+@layer base {
+  html {
+    background-color: var(--ivory-silk);
+    color: var(--ink-black);
+    font-family: "Jost", "Noto Serif Gurmukhi", -apple-system, BlinkMacSystemFont, sans-serif;
+    scroll-behavior: auto;
+    overflow-x: clip;
+  }
+
+  body {
+    background-color: var(--ivory-silk);
+    color: var(--ink-black);
+    line-height: 1.7;
+    overflow-x: clip;
+  }
+
+  h1, h2, h3, h4, .font-display {
+    font-family: "Cormorant Garamond", "Noto Serif Gurmukhi", Georgia, serif;
+    text-wrap: balance;
+  }
+
+  .font-script {
+    font-family: "Pinyon Script", cursive;
+  }
+
+  .font-sans-ui {
+    font-family: "Jost", "Noto Serif Gurmukhi", sans-serif;
+  }
+
+  .font-gurmukhi {
+    font-family: "Noto Serif Gurmukhi", "Cormorant Garamond", serif;
+  }
+
+  /* Accessible Gold Focus Outlines */
+  *:focus-visible {
+    outline: 2px solid var(--antique-gold);
+    outline-offset: 3px;
+  }
+}
+
+/* Editorial Typographic Helpers */
+.label-kicker {
+  font-family: "Jost", sans-serif;
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 0.28em;
+  text-transform: uppercase;
+  color: var(--antique-gold);
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Mughal Jharokha Arch Masks */
+.arch-mask {
+  border-top-left-radius: 999px;
+  border-top-right-radius: 999px;
+  border-bottom-left-radius: 0px;
+  border-bottom-right-radius: 0px;
+  overflow: hidden;
+}
+
+.arch-mask-tall {
+  border-top-left-radius: 50% 28%;
+  border-top-right-radius: 50% 28%;
+  border-bottom-left-radius: 0px;
+  border-bottom-right-radius: 0px;
+  overflow: hidden;
+}
+
+/* Subtle Heritage Jaali Pattern Overlay (4-6% opacity) */
+.jaali-pattern {
+  background-image: url("data:image/svg+xml,%3Csvg width='80' height='80' viewBox='0 0 80 80' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' stroke='%23C9A24B' stroke-width='0.75' opacity='0.14'%3E%3Cpath d='M40 0L80 40L40 80L0 40Z'/%3E%3Ccircle cx='40' cy='40' r='16'/%3E%3Cpath d='M40 12C48 24 56 32 68 40C56 48 48 56 40 68C32 56 24 48 12 40C24 32 32 24 40 12Z'/%3E%3C/g%3E%3C/svg%3E");
+  background-size: 80px 80px;
+}
+
+.jaali-pattern-dark {
+  background-image: url("data:image/svg+xml,%3Csvg width='80' height='80' viewBox='0 0 80 80' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' stroke='%23E6C979' stroke-width='0.75' opacity='0.07'%3E%3Cpath d='M40 0L80 40L40 80L0 40Z'/%3E%3Ccircle cx='40' cy='40' r='16'/%3E%3Cpath d='M40 12C48 24 56 32 68 40C56 48 48 56 40 68C32 56 24 48 12 40C24 32 32 24 40 12Z'/%3E%3C/g%3E%3C/svg%3E");
+  background-size: 80px 80px;
+}
+
+/* Subtle Film Grain Overlay */
+.film-grain::after {
+  content: "";
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 40;
+  opacity: 0.025;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+/* Gold Hairline Gradient */
+.gold-hairline {
+  height: 1px;
+  background: linear-gradient(90deg, transparent 0%, #C9A24B 20%, #E6C979 50%, #C9A24B 80%, transparent 100%);
+}
+
+/* Gold Shimmer CTA Hover Sweep */
+.btn-gold-shimmer {
+  position: relative;
+  overflow: hidden;
+  transition: transform 200ms cubic-bezier(0.16, 1, 0.3, 1), background-color 200ms ease, color 200ms ease, border-color 200ms ease;
+}
+
+.btn-gold-shimmer::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(110deg, transparent 25%, rgba(230, 201, 121, 0.32) 50%, transparent 75%);
+  transform: translateX(-110%);
+  transition: transform 650ms cubic-bezier(0.16, 1, 0.3, 1);
+  pointer-events: none;
+}
+
+.btn-gold-shimmer:hover::before {
+  transform: translateX(110%);
+}
+
+/* Smooth Editorial Link Underline */
+.link-editorial {
+  position: relative;
+  display: inline-block;
+}
+
+.link-editorial::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: -2px;
+  width: 100%;
+  height: 1px;
+  background-color: var(--antique-gold);
+  transform: scaleX(0);
+  transform-origin: right;
+  transition: transform 320ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.link-editorial:hover::after,
+.link-editorial[aria-current="page"]::after {
+  transform: scaleX(1);
+  transform-origin: left;
+}
+
+/* Infinite Marquee */
+@keyframes heer-marquee {
+  0% {
+    transform: translate3d(0, 0, 0);
+  }
+  100% {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+.animate-marquee {
+  display: flex;
+  width: max-content;
+  animation: heer-marquee 36s linear infinite;
+}
+
+.animate-marquee:hover {
+  animation-play-state: paused;
+}
+
+/* Equalizer Bars for Sound Toggle */
+@keyframes eq-bar {
+  0%, 100% {
+    transform: scaleY(0.3);
+  }
+  50% {
+    transform: scaleY(1);
+  }
+}
+
+.eq-bar-1 {
+  animation: eq-bar 0.8s ease-in-out infinite;
+}
+.eq-bar-2 {
+  animation: eq-bar 0.65s ease-in-out infinite 0.15s;
+}
+.eq-bar-3 {
+  animation: eq-bar 0.9s ease-in-out infinite 0.3s;
+}
+
+/* Scrollbar Hide Utility */
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+/* Liquid Hover Distortion Effect (CSS + SVG filter graceful enhancement) */
+.editorial-image-zoom {
+  transition: transform 750ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+.group:hover .editorial-image-zoom {
+  transform: scale(1.06);
+}
+
+/* Dark Section Vignette */
+.dark-vignette {
+  box-shadow: inset 0 0 120px rgba(18, 3, 7, 0.65);
+}
+
+/* Custom Cursor Hide Native Cursor only when active */
+@media (pointer: fine) {
+  body.custom-cursor-enabled {
+    cursor: none;
+  }
+  body.custom-cursor-enabled a,
+  body.custom-cursor-enabled button,
+  body.custom-cursor-enabled input,
+  body.custom-cursor-enabled select,
+  body.custom-cursor-enabled textarea {
+    cursor: none;
+  }
+}
+
+/* Reduced Motion Compliance */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+  .animate-marquee {
+    animation: none !important;
+  }
+}

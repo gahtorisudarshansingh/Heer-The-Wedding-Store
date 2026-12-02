@@ -1,0 +1,8 @@
+{
+  "name": "HEER – The Wedding Store",
+  "description": "Luxury Punjabi bridal couture, heritage lehengas, groom sherwanis, bridal chooda, kaleere, and bespoke wedding styling in Jalandhar, Punjab. Where Every Vow Finds Its Verse.",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}
