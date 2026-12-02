@@ -82,7 +82,7 @@ export function OutfitCustomiser() {
                     transition={{ duration: 0.45, ease: [0.16, 1, 0.3, 1] }}
                     className={`relative z-10 w-full h-full ${
                       viewMode === 'studio'
-                        ? 'object-contain pt-8 px-4 pb-2 drop-shadow-[0_18px_28px_rgba(26,15,18,0.18)]'
+                        ? 'object-cover object-center pt-5 pb-12 drop-shadow-[0_18px_28px_rgba(26,15,18,0.18)]'
                         : 'object-cover object-top'
                     }`}
                   />

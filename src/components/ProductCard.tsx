@@ -49,15 +49,23 @@ export function ProductCard({
     }
   };
 
-  const isCutout = primaryImage.endsWith('.png');
+  const isPrimaryCutout = primaryImage.endsWith('.png');
+  const isSecondaryCutout = secondaryImage.endsWith('.png');
+  const isJewellery = product.category === 'Jewellery';
+
+  const getImageFitClass = (cutout: boolean) => {
+    if (!cutout) return 'object-cover object-top';
+    if (isJewellery) return 'object-contain p-3 scale-[1.16] drop-shadow-[0_12px_20px_rgba(26,15,18,0.14)]';
+    return 'object-cover object-top pt-2 drop-shadow-[0_14px_22px_rgba(26,15,18,0.16)]';
+  };
 
   return (
     <article className="group flex flex-col">
       <div
         className={`relative ${aspectClass} overflow-hidden border ${
           darkSurface
-            ? 'bg-[#2C0810] border-[#C9A24B]/25'
-            : 'bg-[#F3E9D9] border-[#C9A24B]/25'
+            ? 'bg-[radial-gradient(circle_at_50%_40%,#3F0E19_0%,#24060D_100%)] border-[#C9A24B]/25'
+            : 'bg-[radial-gradient(circle_at_50%_38%,#FBF6EE_0%,#EAE0CE_100%)] border-[#C9A24B]/25'
         }`}
         data-cursor="View"
       >
@@ -71,9 +79,9 @@ export function ProductCard({
             src={primaryImage}
             alt={product.alt}
             loading="lazy"
-            className={`w-full h-full transition-all duration-700 ease-out ${
-              isCutout ? 'object-contain p-5' : 'object-cover object-top'
-            } group-hover:scale-105 ${
+            className={`w-full h-full transition-all duration-700 ease-out ${getImageFitClass(
+              isPrimaryCutout
+            )} group-hover:scale-[1.08] ${
               secondaryImage !== primaryImage ? 'group-hover:opacity-0' : ''
             }`}
           />
@@ -82,9 +90,9 @@ export function ProductCard({
               src={secondaryImage}
               alt={`${product.name} — alternate angle`}
               loading="lazy"
-              className={`absolute inset-0 w-full h-full opacity-0 group-hover:opacity-100 transition-all duration-700 ease-out scale-105 group-hover:scale-100 ${
-                secondaryImage.endsWith('.png') ? 'object-contain p-5' : 'object-cover object-top'
-              }`}
+              className={`absolute inset-0 w-full h-full opacity-0 group-hover:opacity-100 transition-all duration-700 ease-out ${getImageFitClass(
+                isSecondaryCutout
+              )}`}
             />
           )}
         </Link>

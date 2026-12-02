@@ -45,7 +45,7 @@ export function Hero() {
   return (
     <section
       aria-label="HEER Bridal Couture Hero"
-      className="relative min-h-[100svh] w-full flex items-end pb-14 sm:pb-20 pt-28 overflow-hidden bg-[#2A070F] text-[#FBF6EE] dark-vignette"
+      className="relative min-h-[100svh] w-full flex items-end pb-24 sm:pb-24 pt-28 overflow-hidden bg-[#2A070F] text-[#FBF6EE] dark-vignette"
     >
       {/* Looping Real Bridal Film Background */}
       <div className="absolute inset-0 overflow-hidden">
@@ -58,7 +58,7 @@ export function Hero() {
           loop
           playsInline
           preload="metadata"
-          className="w-full h-full object-cover object-center scale-[1.03] transition-transform duration-[4000ms]"
+          className="w-full h-full object-cover object-center scale-[1.12] transition-transform duration-[4000ms]"
         />
         {/* Royal Maroon & Deep Burgundy Atmospheric Scrim for AA+ Legibility */}
         <div
@@ -108,9 +108,9 @@ export function Hero() {
                   transition={{ duration: 0.85, delay: 0.22, ease: [0.16, 1, 0.3, 1] }}
                   className="block"
                 >
-                  <em className="italic font-light text-[#E6C979] pr-3">
+                  <em className="italic font-light text-[#E6C979] pr-2">
                     {BRAND_CONFIG.heroHeadline.line2Italic}
-                  </em>
+                  </em>{' '}
                   <span>{BRAND_CONFIG.heroHeadline.line2Roman}</span>
                 </motion.span>
               </span>

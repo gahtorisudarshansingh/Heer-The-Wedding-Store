@@ -109,10 +109,10 @@ export function CollectionsPage() {
         </div>
       </section>
 
-      {/* Sticky Editorial Filter Bar */}
+      {/* Editorial Filter Bar (in-flow, never floats over the product grid) */}
       <section
         aria-label="Filter bridal catalog"
-        className="sticky top-16 sm:top-[74px] z-30 bg-[#FBF6EE]/95 backdrop-blur-md border-b border-[#C9A24B]/25 py-4"
+        className="bg-[#F6EFE2]/80 border-b border-[#C9A24B]/25 py-5"
       >
         <div className="max-w-[1440px] mx-auto px-5 sm:px-10 lg:px-14 space-y-4">
           {/* Category Row */}

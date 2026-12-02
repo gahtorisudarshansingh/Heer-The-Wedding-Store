@@ -123,7 +123,6 @@ export function Header() {
 
   const [showAnnouncement, setShowAnnouncement] = useState(true);
   const [scrolled, setScrolled] = useState(false);
-  const [hidden, setHidden] = useState(false);
   const [scrollProgress, setScrollProgress] = useState(0);
   const [activeMega, setActiveMega] = useState<string | null>(null);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
@@ -134,24 +133,17 @@ export function Header() {
   }, [location.pathname, location.search]);
 
   useEffect(() => {
-    let lastY = window.scrollY;
     const onScroll = () => {
       const currentY = window.scrollY;
       const docHeight = document.documentElement.scrollHeight - window.innerHeight;
       setScrollProgress(docHeight > 0 ? Math.min(1, currentY / docHeight) : 0);
       setScrolled(currentY > 40);
-
-      if (currentY > 180 && currentY > lastY + 8 && !activeMega && !mobileMenuOpen) {
-        setHidden(true);
-      } else if (currentY < lastY - 6 || currentY < 100) {
-        setHidden(false);
-      }
-      lastY = currentY;
     };
 
+    onScroll();
     window.addEventListener('scroll', onScroll, { passive: true });
     return () => window.removeEventListener('scroll', onScroll);
-  }, [activeMega, mobileMenuOpen]);
+  }, []);
 
   const handleLinkClick = (to: string, e: React.MouseEvent) => {
     e.preventDefault();
@@ -165,14 +157,6 @@ export function Header() {
 
   return (
     <>
-      {/* Skip to Main Content Link for Keyboard Accessibility */}
-      <a
-        href="#main-content"
-        className="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-[120] focus:bg-[#5A0F1E] focus:text-[#FBF6EE] focus:px-4 focus:py-2 focus:text-xs focus:uppercase focus:tracking-[0.2em]"
-      >
-        Skip to content
-      </a>
-
       {/* Top Gold Scroll Progress Bar */}
       <div
         aria-hidden="true"
@@ -186,13 +170,17 @@ export function Header() {
 
       <header
         onMouseLeave={() => setActiveMega(null)}
-        className={`fixed top-0 left-0 right-0 z-[60] transition-transform duration-300 ease-out ${
-          hidden ? '-translate-y-full' : 'translate-y-0'
-        }`}
+        className="fixed top-0 left-0 right-0 z-[60]"
       >
-        {/* Slim Announcement Bar (<= 34px) */}
+        {/* Slim Announcement Bar (smoothly collapses on scroll so header remains slim and steady) */}
         {showAnnouncement && (
-          <div className="bg-[#3B0A14] text-[#FBF6EE] border-b border-[#C9A24B]/25 h-8 px-4 flex items-center justify-between text-[11px] tracking-[0.14em]">
+          <div
+            className={`bg-[#3B0A14] text-[#FBF6EE] px-4 flex items-center justify-between text-[11px] tracking-[0.14em] transition-all duration-300 overflow-hidden ${
+              scrolled
+                ? 'max-h-0 opacity-0 border-b-0'
+                : 'max-h-8 h-8 opacity-100 border-b border-[#C9A24B]/25'
+            }`}
+          >
             <span className="hidden md:inline text-[#E6C979]/90 uppercase whitespace-nowrap">
               Jalandhar Flagship · Jyoti Chowk
             </span>
@@ -241,7 +229,7 @@ export function Header() {
                     onMouseEnter={() => setActiveMega(key)}
                     onClick={() => setActiveMega((prev) => (prev === key ? null : key))}
                     aria-expanded={activeMega === key}
-                    className={`inline-flex items-center gap-1 py-2 whitespace-nowrap shrink-0 link-editorial transition-colors ${
+                    className={`inline-flex items-center gap-1 py-2 uppercase tracking-[0.2em] whitespace-nowrap shrink-0 link-editorial transition-colors ${
                       activeMega === key ? 'text-[#C9A24B]' : 'hover:text-[#C9A24B]'
                     }`}
                   >

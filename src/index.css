@@ -137,7 +137,6 @@
 /* Smooth Editorial Link Underline */
 .link-editorial {
   position: relative;
-  display: inline-block;
 }
 
 .link-editorial::after {

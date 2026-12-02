@@ -184,7 +184,11 @@ export function ProductDetailPage() {
                   transform: zoomOrigin.active ? 'scale(1.45)' : 'scale(1)',
                 }}
                 className={`w-full h-full transition-transform duration-300 ease-out ${
-                  currentImg.endsWith('.png') ? 'object-contain p-8' : 'object-cover object-top'
+                  currentImg.endsWith('.png')
+                    ? product.category === 'Jewellery'
+                      ? 'object-contain p-6 scale-110'
+                      : 'object-cover object-center'
+                    : 'object-cover object-top'
                 }`}
               />
             </div>
@@ -207,7 +211,11 @@ export function ProductDetailPage() {
                       src={img}
                       alt=""
                       className={`w-full h-full ${
-                        img.endsWith('.png') ? 'object-contain p-1.5' : 'object-cover object-top'
+                        img.endsWith('.png')
+                          ? product.category === 'Jewellery'
+                            ? 'object-contain p-1.5'
+                            : 'object-cover object-center'
+                          : 'object-cover object-top'
                       }`}
                     />
                   </button>
