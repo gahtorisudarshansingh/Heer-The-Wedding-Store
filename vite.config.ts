@@ -5,11 +5,31 @@ import path from 'path';
 import {defineConfig} from 'vite';
 
 export default defineConfig(() => {
+  const basePath = '/Heer-The-Wedding-Store/';
+
   return {
-    base: '/Heer-The-Wedding-Store/',
+    base: basePath,
     plugins: [
       react(),
       tailwindcss(),
+      // Rewrites hardcoded "/assets/" and "/src/assets/" paths for GitHub Pages subpath
+      {
+        name: 'fix-github-pages-assets',
+        apply: 'build',
+        generateBundle(_, bundle) {
+          for (const file of Object.values(bundle)) {
+            if (file.type === 'chunk') {
+              file.code = file.code
+                .replace(/(["'`])\/assets\//g, `$1${basePath}assets/`)
+                .replace(/(["'`])\/src\/assets\//g, `$1${basePath}src/assets/`);
+            } else if (file.type === 'asset' && typeof file.source === 'string') {
+              file.source = file.source
+                .replace(/url\((["']?)\/assets\//g, `url($1${basePath}assets/`)
+                .replace(/url\((["']?)\/src\/assets\//g, `url($1${basePath}src/assets/`);
+            }
+          }
+        },
+      },
       // Copies src/assets into dist/ so root-relative URLs like
       // "/src/assets/images/..." (e.g. generate_image output) still resolve
       // in production builds. Do not remove.
